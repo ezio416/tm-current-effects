@@ -17,11 +17,19 @@ namespace Safety {
     bool   safe      = false;
 
     void CheckAsync() {
-        if (safe) {
-            return;
+        gameVersion = GetApp().SystemPlatform.ExeVersion;
+
+        if (S_OverrideVersion.Length > 0) {
+            if (S_OverrideVersion == gameVersion) {
+                runAnyway = true;
+            } else {
+                S_OverrideVersion = "";
+            }
         }
 
-        gameVersion = GetApp().SystemPlatform.ExeVersion;
+        if (ShouldRun()) {
+            return;
+        }
 
         if (SAFE_GAME_VERSIONS.Find(gameVersion) != -1) {
             safe = true;

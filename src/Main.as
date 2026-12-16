@@ -8,17 +8,7 @@ void Main() {
     OnSettingsChanged();
 
 #if TMNEXT
-
     Safety::CheckAsync();
-
-    if (S_OverrideVersion.Length > 0) {
-        if (S_OverrideVersion == GetApp().SystemPlatform.ExeVersion) {
-            Safety::runAnyway = true;
-        } else {
-            S_OverrideVersion = "";
-        }
-    }
-
 #endif
 }
 
