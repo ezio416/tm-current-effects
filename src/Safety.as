@@ -6,8 +6,7 @@ namespace Safety {
         "the developer updates it. If you want to risk crashing your game, you can override this safety check in the "
         "settings.";
     const string[] SAFE_GAME_VERSIONS = {
-        "2026-02-02_17_51",
-        "2026-07-22_18_27"
+        "2026-12-01_21_31"
     };
     const string VERSION_COMPAT_URL = "https://api.openplanet.dev/plugin/currenteffects/config/versions";
 

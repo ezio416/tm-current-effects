@@ -4,7 +4,7 @@
 
 #if TMNEXT
 
-// valid for game version 2026-02-02_17_51, 2026-07-22_18_27
+// valid for game version 2026-12-01_21_31
 
 namespace Danger {
     // indices
@@ -19,7 +19,7 @@ namespace Danger {
     const uint16 O_CAMERA_CONTROL_ACTIVE      = 0x80;
     const uint16 O_GHOST_CP_BUFFER            = GetMemberOffset("CGameCtnGhost", "NbRespawns") + 0x8;
     const uint16 O_MAP_CP_COUNT               = GetMemberOffset("CGameCtnChallenge", "ScriptMetadata") + 0x98;
-    const uint16 O_PLAYER_VEHICLE             = GetMemberOffset("CSmPlayer", "Score") + 0xb0;
+    const uint16 O_PLAYER_VEHICLE             = GetMemberOffset("CSmPlayer", "Score") + 0xc0;
     const uint16 O_PROFILE_GHOST_VIS          = GetMemberOffset("CGameUserProfile", "Editor_ShowHelp") - 0x94;
     const uint16 O_PROFILE_NAMETAG_VIS        = GetMemberOffset("CGameUserProfile", "Editor_ShowHelp") - 0x78;
     const uint16 O_SCENE_MANAGER_COUNT        = 0x8;
@@ -28,16 +28,16 @@ namespace Danger {
     const uint16 O_TERMINAL_BW_CAMERA         = GetMemberOffset("CGameTerminal", "MediaClipPlayer") - 0x2c;
     const uint16 O_TERMINAL_CUR_CAMERA        = GetMemberOffset("CGameTerminal", "GUIPlayer") + 0x14;
     const uint16 O_TERMINAL_GHOST_ENTITY_ID   = GetMemberOffset("CGameTerminal", "MediaAmbianceClipPlayer") + 0x6c;
-    const uint16 O_TUNINGS_SLOWMO_DURATION    = 0x36e4;
+    const uint16 O_TUNINGS_SLOWMO_DURATION    = 0x3794;
     const uint16 O_VEHICLE_BRAKE_PEDAL        = 0x9c;
-    const uint16 O_VEHICLE_FRAGILE            = 0x1360;
-    const uint16 O_VEHICLE_LAUNCH_RESPAWNING  = 0x1394;
-    const uint16 O_VEHICLE_REACTOR_DURATION   = 0x13bc;
-    const uint16 O_VEHICLE_REACTOR_START_TICK = 0x13b0;
-    const uint16 O_VEHICLE_RESPAWN_END_TICK   = 0x12dc;
-    const uint16 O_VEHICLE_SLOWMO_END_TICK    = 0x1380;
-    const uint16 O_VEHICLE_STAND_RESPAWNING   = 0x16e8;
-    const uint16 O_VEHICLE_STEER_LIMIT        = 0x1720;
+    const uint16 O_VEHICLE_FRAGILE            = 0x1370;
+    const uint16 O_VEHICLE_LAUNCH_RESPAWNING  = 0x13a4;
+    const uint16 O_VEHICLE_REACTOR_DURATION   = 0x13cc;
+    const uint16 O_VEHICLE_REACTOR_START_TICK = 0x13c0;
+    const uint16 O_VEHICLE_RESPAWN_END_TICK   = 0x12ec;
+    const uint16 O_VEHICLE_SLOWMO_END_TICK    = 0x1390;
+    const uint16 O_VEHICLE_STAND_RESPAWNING   = 0x1710;
+    const uint16 O_VEHICLE_STEER_LIMIT        = 0x1748;
     const uint16 O_VEHICLE_TUNINGS            = 0x88;
     const uint16 O_VEHICLEMGR_VEHICLES        = 0x910;
     const uint16 O_VEHICLES_DESERT            = 0 * 0x10 + 0x8;
