@@ -31,20 +31,22 @@
 [Setting category="Toggles" hidden] bool S_TurboBar       = true;
 [Setting category="Toggles" hidden] bool S_Vehicle        = true;
 #if TMNEXT
-[Setting category="Toggles" hidden] bool S_ActionKey     = false;
-[Setting category="Toggles" hidden] bool S_ActionKeyBar  = true;
-[Setting category="Toggles" hidden] bool S_Cruise        = true;
-[Setting category="Toggles" hidden] bool S_CruiseBar     = true;
-[Setting category="Toggles" hidden] bool S_Fragile       = true;
-[Setting category="Toggles" hidden] bool S_FragileBar    = true;
-[Setting category="Toggles" hidden] bool S_Reactor       = true;
-[Setting category="Toggles" hidden] bool S_ReactorBar    = true;
-[Setting category="Toggles" hidden] bool S_Respawning    = false;
-[Setting category="Toggles" hidden] bool S_RespawningBar = true;
-[Setting category="Toggles" hidden] bool S_SlowMo        = true;
-[Setting category="Toggles" hidden] bool S_SlowMoBar     = true;
-[Setting category="Toggles" hidden] bool S_Water         = false;
-[Setting category="Toggles" hidden] bool S_WaterBar      = true;
+[Setting category="Toggles" hidden] bool S_AccelPenalty    = false;
+[Setting category="Toggles" hidden] bool S_AccelPenaltyBar = true;
+[Setting category="Toggles" hidden] bool S_ActionKey       = false;
+[Setting category="Toggles" hidden] bool S_ActionKeyBar    = true;
+[Setting category="Toggles" hidden] bool S_Cruise          = true;
+[Setting category="Toggles" hidden] bool S_CruiseBar       = true;
+[Setting category="Toggles" hidden] bool S_Fragile         = true;
+[Setting category="Toggles" hidden] bool S_FragileBar      = true;
+[Setting category="Toggles" hidden] bool S_Reactor         = true;
+[Setting category="Toggles" hidden] bool S_ReactorBar      = true;
+[Setting category="Toggles" hidden] bool S_Respawning      = false;
+[Setting category="Toggles" hidden] bool S_RespawningBar   = true;
+[Setting category="Toggles" hidden] bool S_SlowMo          = true;
+[Setting category="Toggles" hidden] bool S_SlowMoBar       = true;
+[Setting category="Toggles" hidden] bool S_Water           = false;
+[Setting category="Toggles" hidden] bool S_WaterBar        = true;
 #endif
 #if TMNEXT || MP4
 [Setting category="Toggles" hidden] bool S_Forced    = true;
@@ -125,6 +127,10 @@ vec3 S_SequenceColor = vec3(1.0f, 1.0f, 1.0f);
 string g_sequenceColor;
 
 #if TMNEXT
+
+[Setting category="Colors" hidden]
+vec3 S_AccelPenaltyBrakeColor = vec3(1.0f, 0.5f, 0.0f);
+string g_accelPenaltyBrakeColor;
 
 [Setting category="Colors" hidden]
 vec3 S_AK1Color = vec3(1.0f, 0.0f, 0.0f);

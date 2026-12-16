@@ -88,6 +88,10 @@ string ColorTurbo() {
 
 #if TMNEXT
 
+string ColorAccelPenalty() {
+    return g_state.brakeMalus > 0.0f ? g_accelPenaltyBrakeColor : g_offColor;
+}
+
 string ColorActionKey() {
     switch (g_state.actionKey) {
         case 1:  return g_AK1Color;

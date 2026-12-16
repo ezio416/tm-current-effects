@@ -4,6 +4,7 @@ StateNext g_state;
 
 class StateNext : State {
     uint8                            actionKey;
+    float                            brakeMalus;
     bool                             brakePedal;
     bool                             cruiseControl;
     float                            cruiseControlSpeed;
@@ -57,6 +58,7 @@ class StateNext : State {
         _RenderDebugRow("Safety::safe",       ColorDebugBool(Safety::safe));
 
         _RenderDebugRow("actionKey",          ColorDebugInt(actionKey));
+        _RenderDebugRow("brakeMalus",         ColorDebugFloat(brakeMalus));
         _RenderDebugRow("brakePedal",         ColorDebugBool(brakePedal));
         _RenderDebugRow("cruiseControl",      ColorDebugBool(cruiseControl));
         _RenderDebugRow("cruiseControlSpeed", ColorDebugFloat(cruiseControlSpeed));
@@ -102,6 +104,7 @@ class StateNext : State {
         State::Reset();
 
         actionKey          = 0;
+        brakeMalus         = 0.0f;
         brakePedal         = false;
         cruiseControl      = false;
         cruiseControlSpeed = 0.0f;
@@ -531,6 +534,8 @@ class StateNext : State {
         if (Vis.AsyncState is null) {
             return;
         }
+
+        brakeMalus = Vis.AsyncState.BrakeMalusRemaining01;
 
         cruiseControlSpeed = float(VehicleState::GetCruiseDisplaySpeed(Vis.AsyncState));
         cruiseControl      = cruiseControlSpeed != 0.0f;
