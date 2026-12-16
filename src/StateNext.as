@@ -208,7 +208,7 @@ class StateNext : State {
 
             if (true
                 and !settingsOverlay
-                and Overlay.m_CorpusVisibles.Length > 300
+                and Overlay.m_CorpusVisibles.Length > 300  // turns out this is unreliable
             ) {
                 settingsOverlay = true;
                 continue;
