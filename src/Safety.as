@@ -26,7 +26,7 @@ namespace Safety {
             }
         }
 
-        if (ShouldRun()) {
+        if (safe) {
             return;
         }
 

@@ -8,7 +8,13 @@ void Main() {
     OnSettingsChanged();
 
 #if TMNEXT
+
     Safety::CheckAsync();
+    if (Safety::safe) {
+        Safety::runAnyway = false;
+        S_OverrideVersion = "";
+    }
+
 #endif
 }
 
