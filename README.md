@@ -21,8 +21,8 @@ Not all statuses (the things we track) are available everywhere. Refer to the ch
 |brake pedal         |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |brake penalty       |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |camera              |✅|❌|✅|✅|⚠️|⚠️|✅|✅|✅|❌
-|checkpoint number   |✅|⚠️|✅|✅|✅|✅|✅|✅|✅|❌
-|checkpoint times    |✅|⚠️|✅|❌|✅|✅|✅|✅|✅|❌
+|checkpoint number   |✅|✅|✅|✅|✅|✅|✅|✅|✅|❌
+|checkpoint times    |✅|✅|✅|❌|✅|✅|✅|✅|✅|❌
 |cruise control      |✅|✅|✅|✅|❌|❌|❌|❌|❌|❌
 |cruise control speed|✅|✅|✅|✅|❌|❌|❌|❌|❌|❌
 |driving             |✅|✅|✅|✅|✅|✅|✅|✅|✅|❌
@@ -36,8 +36,8 @@ Not all statuses (the things we track) are available everywhere. Refer to the ch
 |framerate           |✅|✅|✅|✅|✅|✅|✅|❌|❌|❌
 |game mode           |✅|✅|✅|✅|✅|✅|✅|✅|✅|✅
 |ghost visibility    |✅|✅|✅|✅|✅|✅|✅|✅|✅|✅
-|lap number          |✅|⚠️|✅|✅|✅|✅|✅|✅|✅|❌
-|lap times           |✅|⚠️|✅|❌|✅|✅|✅|✅|✅|❌
+|lap number          |✅|✅|✅|✅|✅|✅|✅|✅|✅|❌
+|lap times           |✅|✅|✅|❌|✅|✅|✅|✅|✅|❌
 |launch respawning   |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |login               |✅|❌|✅|✅|✅|✅|✅|✅|✅|❌
 |map checkpoint count|✅|✅|✅|✅|✅|✅|✅|✅|✅|❌
@@ -83,12 +83,11 @@ Not all statuses (the things we track) are available everywhere. Refer to the ch
 |turbo timer         |✅|✅|✅|❌|✅|✅|❌|✅|✅|❌
 |vehicle type        |✅|✅|✅|✅|✅|✅|⚠️|✅|✅|✅
 |water               |✅|✅|✅|❌|❌|❌|❌|❌|❌|❌
-|waypoint count      |✅|⚠️|✅|✅|✅|✅|✅|✅|✅|❌
-|waypoint times      |✅|⚠️|✅|❌|✅|✅|✅|✅|✅|❌
+|waypoint count      |✅|✅|✅|✅|✅|✅|✅|✅|✅|❌
+|waypoint times      |✅|✅|✅|❌|✅|✅|✅|✅|✅|❌
 |web services id     |✅|❌|✅|✅|❌|❌|❌|❌|❌|❌
 
 - ⚠️ mediatracker-locked cameras are not detected in tm2
-- ⚠️ cp/lap/wp info for replays exists as if the replay finished
 - ⚠️ when watching a replay or spectating, fragile only appears if at least one tire is partially worn
 - ⚠️ when switching to/from alt cars, slow-mo duration may be wrong
 - ⚠️ when spectating in envimix, vehicle type may be wrong
