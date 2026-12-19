@@ -8,7 +8,8 @@
 
 namespace Danger {
     // indices
-    const uint I_SCENE_ARENAVISMGR = 56;
+    const uint I_SCENE_GHOST_CLIPS_MGR = 37;
+    const uint I_SCENE_ARENAVISMGR     = 56;
 
     // offsets
     const uint16 O_APP_CAMERA_CONTROL         = GetMemberOffset("CTrackMania", "GameScene") + 0x10;
@@ -17,6 +18,7 @@ namespace Danger {
     const uint16 O_ARENARULES_LAP_COUNT       = GetMemberOffset("CSmArenaRules", "RulesMode") - 0x30;
     const uint16 O_ARENAVISMGR_WP_COUNT       = 0x1318;
     const uint16 O_CAMERA_CONTROL_ACTIVE      = 0x80;
+    const uint16 O_GHOST_CLIPS_MGR_CLIP_IDS   = GetMemberOffset("NGameGhostClips_SMgr", "Ghosts") + 0x10;
     const uint16 O_GHOST_CP_BUFFER            = GetMemberOffset("CGameCtnGhost", "NbRespawns") + 0x8;
     const uint16 O_MAP_CP_COUNT               = GetMemberOffset("CGameCtnChallenge", "ScriptMetadata") + 0x98;
     const uint16 O_PLAYER_VEHICLE             = GetMemberOffset("CSmPlayer", "Score") + 0xc0;
@@ -29,6 +31,8 @@ namespace Danger {
     const uint16 O_TERMINAL_CUR_CAMERA        = GetMemberOffset("CGameTerminal", "GUIPlayer") + 0x14;
     const uint16 O_TERMINAL_GHOST_ENTITY_ID   = GetMemberOffset("CGameTerminal", "MediaAmbianceClipPlayer") + 0x6c;
     const uint16 O_TUNINGS_SLOWMO_DURATION    = 0x3794;
+    const uint16 O_UI_CONFIG_GHOST_CLIP_ID    = GetMemberOffset("CGamePlaygroundUIConfig", "SpectatorCamAutoLatitude") - 0x14;
+    const uint16 O_UI_CONFIG_SPEC_FLAG        = GetMemberOffset("CGamePlaygroundUIConfig", "SpectatorCamAutoLatitude") - 0x18;
     const uint16 O_VEHICLE_BRAKE_PEDAL        = 0x9c;
     const uint16 O_VEHICLE_FRAGILE            = 0x1370;
     const uint16 O_VEHICLE_LAUNCH_RESPAWNING  = 0x13a4;
@@ -289,6 +293,73 @@ namespace Danger {
                 return Dev::GetOffsetNod(Vehicles, O_VEHICLES_STADIUM);
             case CurrentEffects::VehicleType::Rally:
                 return Dev::GetOffsetNod(Vehicles, O_VEHICLES_RALLY);
+        }
+
+        return null;
+    }
+
+    CGameCtnGhost@ GetViewingGhost(ISceneVis@ Scene, CGamePlaygroundScript@ Script) {
+        if (false
+            or !Safety::ShouldRun()
+            or Scene is null
+            or Script is null
+            or Script.UIManager is null
+            or Script.UIManager.UIAll is null
+            or Dev::GetOffsetUint32(Script.UIManager.UIAll, O_UI_CONFIG_SPEC_FLAG) != 6
+        ) {
+            return null;
+        }
+
+        const uint mgrCount = Dev::GetOffsetUint32(Scene, O_SCENE_MANAGER_COUNT);
+        if (I_SCENE_GHOST_CLIPS_MGR >= mgrCount) {
+            return null;
+        }
+
+        auto nod = Dev::GetOffsetNod(Scene, O_SCENE_MANAGERS + 0x8 * I_SCENE_GHOST_CLIPS_MGR);
+        if (nod is null) {
+            return null;
+        }
+
+        NGameGhostClips_SMgr@ Mgr = Dev::ForceCast<NGameGhostClips_SMgr@>(nod).Get();
+        if (Mgr is null) {
+            return null;
+        }
+
+        const uint clipId = Dev::GetOffsetUint32(Script.UIManager.UIAll, O_UI_CONFIG_GHOST_CLIP_ID);
+        if (int(clipId) < 1) {
+            return null;
+        }
+
+        const uint bufLength = Dev::GetOffsetUint32(Mgr, O_GHOST_CLIPS_MGR_CLIP_IDS + 0xc);
+        if (bufLength == 0) {
+            return null;
+        }
+
+        const uint bufCapacity = Dev::GetOffsetUint32(Mgr, O_GHOST_CLIPS_MGR_CLIP_IDS + 0x10);
+        if (false
+            or bufCapacity < bufLength
+            or bufCapacity < clipId & 0xfffff
+        ) {
+            return null;
+        }
+
+        auto buf = Dev::GetOffsetNod(Mgr, O_GHOST_CLIPS_MGR_CLIP_IDS);
+        if (buf is null) {
+            return null;
+        }
+
+        uint slot, msb;
+        for (uint i = 0; i < bufCapacity; i++) {
+            if (i > 100) {  // just in case, for lag
+                return null;
+            }
+
+            slot = Dev::GetOffsetUint32(buf, (bufCapacity + i) * 4);
+            msb = Dev::GetOffsetUint32(buf, slot * 4) & 0xff000000;
+
+            if (clipId == slot + msb) {
+                return Mgr.Ghosts[i] !is null ? Mgr.Ghosts[i].GhostModel : null;
+            }
         }
 
         return null;

@@ -338,7 +338,14 @@ class StateNext : State {
                         CGameGhostScript@ Ghost = DFM.Ghosts[DFM.Ghosts.Length - 1];  // seems reliable with one ghost
                         if (Ghost !is null) {
                             name = Ghost.Nickname;
+                            // TODO Ghost.Result.Checkpoints
                         }
+                    }
+                } else {
+                    CGameCtnGhost@ Ghost = Danger::GetViewingGhost(App.GameScene, App.PlaygroundScript);
+                    if (Ghost !is null) {
+                        name = Ghost.GhostNickname;
+                        // TODO find in DFM.Ghosts for cps
                     }
                 }
             }
