@@ -31,6 +31,10 @@ string ColorDebugFormattedString(const string&in s) {
     return COLOR_DEBUG_ON + Text::StripFormatCodes(s);
 }
 
+string ColorDebugId(const uint id) {
+    return ColorDebugString(Text::Format("0x%x", id));
+}
+
 string ColorDebugInt(const int64 i) {  // unlikely to get a uint64 that exceeds int64 max without being a pointer
     return (i != 0 ? COLOR_DEBUG_ON : COLOR_DEBUG_OFF) + i;
 }

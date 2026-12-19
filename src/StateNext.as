@@ -20,6 +20,7 @@ class StateNext : State {
     CurrentEffects::OpponentVis      opponentVis;
     uint64                           p_phy;
     bool                             quitOverlay;
+    uint                             quitOverlayVal = 0x0;
     bool                             reactor;
     uint                             reactorDuration;
     uint                             reactorElapsed;
@@ -33,6 +34,7 @@ class StateNext : State {
     bool                             respawning;
     uint                             respawnRemaining;
     bool                             settingsOverlay;
+    uint                             settingsOverlayVal = 0x0;
     bool                             slowMo;
     float                            slowMoCoefficient;
     uint                             slowMoDuration;
@@ -62,7 +64,7 @@ class StateNext : State {
         _RenderDebugRow("brakePedal",         ColorDebugBool(brakePedal));
         _RenderDebugRow("cruiseControl",      ColorDebugBool(cruiseControl));
         _RenderDebugRow("cruiseControlSpeed", ColorDebugFloat(cruiseControlSpeed));
-        _RenderDebugRow("entityId",           ColorDebugString(Text::Format("0x%x", entityId)));
+        _RenderDebugRow("entityId",           ColorDebugId(entityId));
         _RenderDebugRow("forcedAccel",        ColorDebugBool(forcedAccel));
         _RenderDebugRow("fragile",            ColorDebugBool(fragile));
         _RenderDebugRow("fragileDamage",      ColorDebugFloat(fragileDamage));
@@ -74,6 +76,7 @@ class StateNext : State {
         _RenderDebugRow("opponentVis",        ColorDebugOpponentVis(opponentVis));
         _RenderDebugRow("p_phy",              ColorDebugPointer(p_phy));
         _RenderDebugRow("quitOverlay",        ColorDebugBool(quitOverlay));
+        _RenderDebugRow("quitOverlayValue",   ColorDebugId(quitOverlayVal));
         _RenderDebugRow("reactor",            ColorDebugBool(reactor));
         _RenderDebugRow("reactorDuration",    ColorDebugInt(reactorDuration));
         _RenderDebugRow("reactorElapsed",     ColorDebugInt(reactorElapsed));
@@ -87,6 +90,7 @@ class StateNext : State {
         _RenderDebugRow("respawning",         ColorDebugBool(respawning));
         _RenderDebugRow("respawnRemaining",   ColorDebugInt(respawnRemaining));
         _RenderDebugRow("settingsOverlay",    ColorDebugBool(settingsOverlay));
+        _RenderDebugRow("settingsOverlayVal", ColorDebugId(settingsOverlayVal));
         _RenderDebugRow("slowMo",             ColorDebugBool(slowMo));
         _RenderDebugRow("slowMoCoefficient",  ColorDebugFloat(slowMoCoefficient));
         _RenderDebugRow("slowMoLevel",        ColorDebugInt(slowMoLevel));
@@ -120,6 +124,7 @@ class StateNext : State {
         opponentVis        = CurrentEffects::OpponentVis::Unknown;
         p_phy              = 0x0;
         quitOverlay        = false;
+        // quitOverlayVal     = 0x0;
         reactor            = false;
         reactorDuration    = 0;
         reactorElapsed     = 0;
@@ -133,6 +138,7 @@ class StateNext : State {
         respawning         = false;
         respawnRemaining   = 0;
         settingsOverlay    = false;
+        // settingsOverlayVal = 0x0;
         slowMo             = false;
         slowMoCoefficient  = 0.0f;
         slowMoDuration     = 0;
@@ -205,26 +211,64 @@ class StateNext : State {
             if (false
                 or Overlay is null
                 or Overlay.m_CorpusVisibles.Length == 0
+                or Overlay.m_CorpusVisibles[0] is null
+                or Overlay.m_CorpusVisibles[0].Item is null
+                or Overlay.m_CorpusVisibles[0].Item.SceneMobil is null
             ) {
                 continue;
             }
 
             if (true
-                and !settingsOverlay
-                and Overlay.m_CorpusVisibles.Length > 300  // turns out this is unreliable
+                and settingsOverlayVal > 0x0
+                and settingsOverlayVal == Overlay.m_CorpusVisibles[0].Item.SceneMobil.Id.Value
+                and Overlay.m_CorpusVisibles.Length > 300
+                and Overlay.m_CorpusVisibles[0].Item.IsVisible
             ) {
                 settingsOverlay = true;
                 continue;
             }
 
             if (true
-                and Overlay.m_CorpusVisibles[0] !is null
-                and Overlay.m_CorpusVisibles[0].Item !is null
-                and Overlay.m_CorpusVisibles[0].Item.IsVisible
-                and Overlay.m_CorpusVisibles[0].Item.SceneMobil !is null
-                and Overlay.m_CorpusVisibles[0].Item.SceneMobil.IdName == "FrameConfirmQuit"
+                and settingsOverlayVal == 0x0
+                and Overlay.m_CorpusVisibles[0].Item.SceneMobil.IdName == "InterfaceRoot"
+            ) {
+                auto Mobil = cast<CControlFrameStyled>(Overlay.m_CorpusVisibles[0].Item.SceneMobil);
+                if (true
+                    and Mobil !is null
+                    and Mobil.Childs.Length > 0x0
+                    and Mobil.Childs[0] !is null
+                    and Mobil.Childs[0].IdName == "FrameManialinkPageContainer"
+                ) {
+                    if (true
+                        and Overlay.m_CorpusVisibles.Length > 300
+                        and Overlay.m_CorpusVisibles[0].Item.IsVisible
+                    ) {
+                        settingsOverlay = true;
+                    }
+
+                    settingsOverlayVal = Mobil.Id.Value;
+                    continue;
+                }
+            }
+
+            if (true
+                and quitOverlayVal > 0x0
+                and quitOverlayVal == Overlay.m_CorpusVisibles[0].Item.SceneMobil.Id.Value
             ) {
                 quitOverlay = true;
+                continue;
+            }
+
+            if (true
+                and quitOverlayVal == 0x0
+                and Overlay.m_CorpusVisibles[0].Item.SceneMobil.IdName == "FrameConfirmQuit"
+            ) {
+                if (Overlay.m_CorpusVisibles[0].Item.IsVisible) {
+                    quitOverlay = true;
+                }
+
+                quitOverlayVal = Overlay.m_CorpusVisibles[0].Item.SceneMobil.Id.Value;
+                continue;
             }
         }
 
