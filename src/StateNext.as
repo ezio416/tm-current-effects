@@ -429,9 +429,33 @@ class StateNext : State {
                     }
 
                     switch (mapLapCount) {
-                        case 0:  break;
-                        case 1:  lapNum = 1; break;
-                        default: lapNum = wpCount / (mapCpCount + 1) + 1;
+                        case 1:
+                            lapNum = 1;
+
+                        case 0:
+                            ghostCpTimes = ghostCpLapTimes = ghostWpTimes;
+                            break;
+
+                        default:
+                            lapNum = wpCount / (mapCpCount + 1) + 1;
+
+                            for (uint i = (mapCpCount + 1) * (mapLapCount - 1); i < ghostWpTimes.Length; i++) {
+                                ghostCpTimes.InsertLast(ghostWpTimes[i]);
+                            }
+
+                            for (uint i = mapCpCount; i < ghostWpTimes.Length; i += mapCpCount + 1) {
+                                ghostLapTimes.InsertLast(ghostWpTimes[i]);
+                            }
+
+                            lastLapTime = ghostWpTimes[(mapCpCount + 1) * (mapLapCount - 1) - 1];
+
+                            for (uint i = 0; i < ghostCpTimes.Length; i++) {
+                                ghostCpLapTimes.InsertLast(ghostCpTimes[i] - lastLapTime);
+                            }
+
+                            for (uint i = 0; i < ghostLapTimes.Length; i++) {
+                                ghostLapLapTimes.InsertLast(ghostLapTimes[i] - (i == 0 ? 0 : ghostLapTimes[i - 1]));
+                            }
                     }
                 }
             }
