@@ -12,8 +12,6 @@ class StateNext : State {
     bool                             forcedAccel;
     bool                             fragile;
     float                            fragileDamage;
-    uint[]                           ghostCpLapTimes;
-    uint[]                           ghostCpTimes;
     uint[]                           ghostLapLapTimes;
     uint[]                           ghostLapTimes;
     uint                             ghostLength;
@@ -74,8 +72,6 @@ class StateNext : State {
         _RenderDebugRow("forcedAccel",        ColorDebugBool(forcedAccel));
         _RenderDebugRow("fragile",            ColorDebugBool(fragile));
         _RenderDebugRow("fragileDamage",      ColorDebugFloat(fragileDamage));
-        _RenderDebugRow("ghostCpLapTimes",    ColorDebugArrayUint32(ghostCpLapTimes));
-        _RenderDebugRow("ghostCpTimes",       ColorDebugArrayUint32(ghostCpTimes));
         _RenderDebugRow("ghostLapLapTimes",   ColorDebugArrayUint32(ghostLapLapTimes));
         _RenderDebugRow("ghostLapTimes",      ColorDebugArrayUint32(ghostLapTimes));
         _RenderDebugRow("ghostLength",        ColorDebugInt(ghostLength));
@@ -127,8 +123,6 @@ class StateNext : State {
         forcedAccel        = false;
         fragile            = false;
         fragileDamage      = 0.0f;
-        ghostCpLapTimes    = {};
-        ghostCpTimes       = {};
         ghostLapLapTimes   = {};
         ghostLapTimes      = {};
         ghostLength        = 0;
@@ -433,25 +427,16 @@ class StateNext : State {
                             lapNum = 1;
 
                         case 0:
-                            ghostCpTimes = ghostCpLapTimes = ghostWpTimes;
                             break;
 
                         default:
                             lapNum = wpCount / (mapCpCount + 1) + 1;
-
-                            for (uint i = (mapCpCount + 1) * (mapLapCount - 1); i < ghostWpTimes.Length; i++) {
-                                ghostCpTimes.InsertLast(ghostWpTimes[i]);
-                            }
 
                             for (uint i = mapCpCount; i < ghostWpTimes.Length; i += mapCpCount + 1) {
                                 ghostLapTimes.InsertLast(ghostWpTimes[i]);
                             }
 
                             lastLapTime = ghostWpTimes[(mapCpCount + 1) * (mapLapCount - 1) - 1];
-
-                            for (uint i = 0; i < ghostCpTimes.Length; i++) {
-                                ghostCpLapTimes.InsertLast(ghostCpTimes[i] - lastLapTime);
-                            }
 
                             for (uint i = 0; i < ghostLapTimes.Length; i++) {
                                 ghostLapLapTimes.InsertLast(ghostLapTimes[i] - (i == 0 ? 0 : ghostLapTimes[i - 1]));
