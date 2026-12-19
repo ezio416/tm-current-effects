@@ -102,9 +102,8 @@ There are some values in particular I'm trying to find a short, static path to:
 - respawning (MP4/Turbo)
 - spectating respawning
 - spectating waypoint times
-- watching replay name when 2+
+- watching replay race time
 - watching replay respawning
-- watching replay waypoint times
 - any research with TM Forever
 
 By short, I mean fewer than ~3 blind offset/pointer jumps. Longer paths, if they work, are acceptable, however they are not ideal or preferred. I want to maintain the best chance of this plugin working through game updates (however few they may be) with minimal maintainance work.
