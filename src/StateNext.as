@@ -288,15 +288,15 @@ class StateNext : State {
             viewMode = CurrentEffects::ViewMode::SplitScreen;
 
         } else {
+            if (App.RootMap.TMObjective_IsLapRace) {
+                _UpdateWithLaps(App.RootMap.TMObjective_NbLaps);
+            } else {
+                _UpdateWithLaps(0);
+            }
+
             if (Playground.GameTerminals[0].GUIPlayer !is null) {
                 viewMode = CurrentEffects::ViewMode::Solo;
                 camera = Danger::GetCurrentCamera(Playground.GameTerminals[0]);
-
-                if (App.RootMap.TMObjective_IsLapRace) {
-                    _UpdateWithLaps(App.RootMap.TMObjective_NbLaps);
-                } else {
-                    _UpdateWithLaps(0);
-                }
 
                 auto Player = cast<CSmPlayer>(Playground.GameTerminals[0].ControlledPlayer);
                 if (Player is null) {
@@ -358,7 +358,11 @@ class StateNext : State {
             return;
         }
 
-        if (viewMode != CurrentEffects::ViewMode::Replay) {
+        if (viewMode == CurrentEffects::ViewMode::Replay) {
+            cpNum = mapCpCount;
+            lapNum = mapLapCount;
+            wpCount = mapWpCount;
+        } else {
             wpTimes = Danger::GetWaypointTimes(Playground.Arena, name);
         }
 
