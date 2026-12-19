@@ -345,20 +345,7 @@ class StateNext : State {
                     CGameCtnGhost@ Ghost = Danger::GetViewingGhost(App.GameScene, App.PlaygroundScript);
                     if (Ghost !is null) {
                         name = Ghost.GhostNickname;
-
-                        CGameDataFileManagerScript@ DFM = App.PlaygroundScript.DataFileMgr;
-                        if (DFM !is null) {
-                            for (uint i = 0; i < DFM.Ghosts.Length; i++) {
-                                if (i > 100) {  // just in case, for lag
-                                    break;
-                                }
-
-                                if (Ghost is Danger::GetGhost(DFM.Ghosts[i])) {
-                                    wpTimes = GetWaypointTimes(DFM.Ghosts[i].Result);
-                                    break;
-                                }
-                            }
-                        }
+                        wpTimes = Danger::GetWaypointTimes(Ghost);
                     }
                 }
             }
