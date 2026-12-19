@@ -15,6 +15,7 @@ namespace Danger {
     const uint16 O_APP_CAMERA_CONTROL         = GetMemberOffset("CTrackMania", "GameScene") + 0x10;
     const uint16 O_APP_VEHICLE_MGR            = GetMemberOffset("CTrackMania", "GameScene") + 0x8;
     const uint16 O_ARENA_CURRENT_REPLAY       = GetMemberOffset("CSmArena", "Rules") + 0xb8;
+    const uint16 O_ARENA_RULES_GHOSTS_START   = GetMemberOffset("CSmArenaRules", "RulesStateEndTime") + 0x4;
     const uint16 O_ARENA_RULES_LAP_COUNT      = GetMemberOffset("CSmArenaRules", "RulesMode") - 0x30;
     const uint16 O_ARENA_VIS_MGR_WP_COUNT     = 0x1318;
     const uint16 O_CAMERA_CONTROL_ACTIVE      = 0x80;
@@ -142,6 +143,14 @@ namespace Danger {
         }
 
         return cast<CGameCtnGhost>(nod);
+    }
+
+    uint GetGhostsStartTime(CSmArenaRules@ Rules) {
+        if (!Safety::ShouldRun()) {
+            return 0;
+        }
+
+        return Dev::GetOffsetUint32(Rules, O_ARENA_RULES_GHOSTS_START);
     }
 
     bool GetGhostVisibility(CGameUserProfile@ Profile) {
@@ -327,12 +336,9 @@ namespace Danger {
             return null;
         }
 
-        auto nod = Dev::GetOffsetNod(Scene, O_SCENE_MANAGERS + 0x8 * I_SCENE_GHOST_CLIPS_MGR);
-        if (nod is null) {
-            return null;
-        }
-
-        NGameGhostClips_SMgr@ Mgr = Dev::ForceCast<NGameGhostClips_SMgr@>(nod).Get();
+        NGameGhostClips_SMgr@ Mgr = Dev::ForceCast<NGameGhostClips_SMgr@>(
+            Dev::GetOffsetNod(Scene, O_SCENE_MANAGERS + 0x8 * I_SCENE_GHOST_CLIPS_MGR)
+        ).Get();
         if (Mgr is null) {
             return null;
         }

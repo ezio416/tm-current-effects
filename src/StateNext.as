@@ -12,6 +12,12 @@ class StateNext : State {
     bool                             forcedAccel;
     bool                             fragile;
     float                            fragileDamage;
+    uint[]                           ghostCpLapTimes;
+    uint[]                           ghostCpTimes;
+    uint[]                           ghostLapLapTimes;
+    uint[]                           ghostLapTimes;
+    uint                             ghostLength;
+    uint[]                           ghostWpTimes;
     bool                             launchRespawning;
     bool                             nametagVis;
     bool                             noBrakes;
@@ -68,6 +74,12 @@ class StateNext : State {
         _RenderDebugRow("forcedAccel",        ColorDebugBool(forcedAccel));
         _RenderDebugRow("fragile",            ColorDebugBool(fragile));
         _RenderDebugRow("fragileDamage",      ColorDebugFloat(fragileDamage));
+        _RenderDebugRow("ghostCpLapTimes",    ColorDebugArrayUint32(ghostCpLapTimes));
+        _RenderDebugRow("ghostCpTimes",       ColorDebugArrayUint32(ghostCpTimes));
+        _RenderDebugRow("ghostLapLapTimes",   ColorDebugArrayUint32(ghostLapLapTimes));
+        _RenderDebugRow("ghostLapTimes",      ColorDebugArrayUint32(ghostLapTimes));
+        _RenderDebugRow("ghostLength",        ColorDebugInt(ghostLength));
+        _RenderDebugRow("ghostWpTimes",       ColorDebugArrayUint32(ghostWpTimes));
         _RenderDebugRow("launchRespawning",   ColorDebugBool(launchRespawning));
         _RenderDebugRow("nametagVis",         ColorDebugBool(nametagVis));
         _RenderDebugRow("noBrakes",           ColorDebugBool(noBrakes));
@@ -115,6 +127,12 @@ class StateNext : State {
         forcedAccel        = false;
         fragile            = false;
         fragileDamage      = 0.0f;
+        ghostCpLapTimes    = {};
+        ghostCpTimes       = {};
+        ghostLapLapTimes   = {};
+        ghostLapTimes      = {};
+        ghostLength        = 0;
+        ghostWpTimes       = {};
         entityId           = 0;
         launchRespawning   = false;
         nametagVis         = false;
@@ -200,7 +218,6 @@ class StateNext : State {
         sequence    = Playground.UIConfigs[0].UISequence;
         ticks       = gameTime / 10 * 10;
         titlepack   = "Trackmania";
-        wpCount     = Danger::GetWaypointCount(App.GameScene);
 
         for (uint i = App.Viewport.Overlays.Length; i --> 0;) {
             if (settingsOverlay and quitOverlay) {
@@ -382,14 +399,33 @@ class StateNext : State {
                         CGameGhostScript@ Ghost = DFM.Ghosts[DFM.Ghosts.Length - 1];  // seems reliable with one ghost
                         if (Ghost !is null) {
                             name = Ghost.Nickname;
-                            wpTimes = GetWaypointTimes(Ghost.Result);
+                            ghostWpTimes = GetWaypointTimes(Ghost.Result);
                         }
                     }
                 } else {
                     CGameCtnGhost@ Ghost = Danger::GetViewingGhost(App.GameScene, App.PlaygroundScript);
                     if (Ghost !is null) {
                         name = Ghost.GhostNickname;
-                        wpTimes = Danger::GetWaypointTimes(Ghost);
+                        ghostWpTimes = Danger::GetWaypointTimes(Ghost);
+                    }
+                }
+
+                if (ghostWpTimes.Length > 0) {
+                    ghostLength = ghostWpTimes[ghostWpTimes.Length - 1];
+                }
+
+                startTick = Danger::GetGhostsStartTime(Playground.Arena.Rules);
+                if (true
+                    and startTick > 0
+                    and ticks > startTick
+                ) {
+                    raceTime = ticks - startTick;
+
+                    for (uint i = 0; i < ghostWpTimes.Length; i++) {
+                        if (raceTime >= ghostWpTimes[i]) {
+                            wpTimes.InsertLast(ghostWpTimes[i]);
+                            wpCount++;
+                        }
                     }
                 }
             }
@@ -402,11 +438,8 @@ class StateNext : State {
             return;
         }
 
-        if (viewMode == CurrentEffects::ViewMode::Replay) {
-            cpNum = mapCpCount;
-            lapNum = mapLapCount;
-            wpCount = mapWpCount;
-        } else {
+        if (viewMode != CurrentEffects::ViewMode::Replay) {
+            wpCount = Danger::GetWaypointCount(App.GameScene);
             wpTimes = Danger::GetWaypointTimes(Playground.Arena, name);
         }
 

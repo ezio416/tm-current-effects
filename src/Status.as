@@ -282,7 +282,8 @@ class Checkpoints : Status {
 
     Checkpoints() {
 #if TMNEXT
-        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
+        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Replay
+            | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif MP4
         modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif TURBO
@@ -339,7 +340,7 @@ class CheckpointTime : Status {
 
     CheckpointTime() {
 #if TMNEXT
-        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server;
+        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Replay | CurrentEffects::ViewMode::Server;
 #elif MP4
         modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif TURBO
@@ -907,7 +908,8 @@ class Laps : Status {
 
     Laps() {
 #if TMNEXT
-        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
+        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Replay
+            | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif MP4
         modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif TURBO
@@ -963,7 +965,7 @@ class LapTime : Status {
 
     LapTime() {
 #if TMNEXT
-        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server;
+        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Replay | CurrentEffects::ViewMode::Server;
 #elif MP4
         modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif TURBO
@@ -1384,7 +1386,8 @@ class RaceTime : Status {
 
     RaceTime() {
 #if TMNEXT
-        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
+        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Replay
+            | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif MP4
         modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server | CurrentEffects::ViewMode::Spectate;
 #elif TURBO
