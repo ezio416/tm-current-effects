@@ -427,6 +427,12 @@ class StateNext : State {
                             wpCount++;
                         }
                     }
+
+                    switch (mapLapCount) {
+                        case 0:  break;
+                        case 1:  lapNum = 1; break;
+                        default: lapNum = wpCount / (mapCpCount + 1) + 1;
+                    }
                 }
             }
         }
