@@ -364,6 +364,20 @@ class CheckpointTime : Status {
 #endif
 
         UI::Text(g_checkpointTimeColor + _Icon() + Time::Format(g_state.cpTime));
+
+#if TMNEXT
+        if (true
+            and g_state.viewMode == CurrentEffects::ViewMode::Replay
+            and g_state.ghostWpTimes.Length > g_state.wpCount
+        ) {
+            const uint max = g_state.wpCount == 0
+                ? g_state.ghostWpTimes[0]
+                : g_state.ghostWpTimes[g_state.wpCount] - g_state.ghostWpTimes[g_state.wpCount - 1]
+            ;
+
+            _RenderLegacyBar(g_state.cpTime, max, S_CheckpointTimeColor);
+        }
+#endif
     }
 
     void RenderSettings() override {
@@ -372,6 +386,10 @@ class CheckpointTime : Status {
         enabled = S_CheckpointTime = UI::Checkbox("Checkpoint Time", enabled);
 
         _Indent();
+
+#if TMNEXT
+        bar = S_CheckpointTimeBar = UI::Checkbox("Progress Bar (replay)", bar);
+#endif
 
         S_CheckpointTimeColor = UI::InputColor3("", S_CheckpointTimeColor);
         g_checkpointTimeColor = Text::FormatOpenplanetColor(S_CheckpointTimeColor);
@@ -989,6 +1007,16 @@ class LapTime : Status {
 #endif
 
         UI::Text(g_lapTimeColor + _Icon() + Time::Format(g_state.lapTime));
+
+#if TMNEXT
+        if (true
+            and g_state.viewMode == CurrentEffects::ViewMode::Replay
+            and g_state.lapNum > 0
+            and g_state.ghostLapLapTimes.Length > g_state.lapNum - 1
+        ) {
+            _RenderLegacyBar(g_state.lapTime, g_state.ghostLapLapTimes[g_state.lapNum - 1], S_LapTimeColor);
+        }
+#endif
     }
 
     void RenderSettings() override {
@@ -997,6 +1025,10 @@ class LapTime : Status {
         enabled = S_LapTime = UI::Checkbox("Lap Time", enabled);
 
         _Indent();
+
+#if TMNEXT
+        bar = S_LapTimeBar = UI::Checkbox("Progress Bar (replay)", bar);
+#endif
 
         S_LapTimeColor = UI::InputColor3("", S_LapTimeColor);
         g_lapTimeColor = Text::FormatOpenplanetColor(S_LapTimeColor);
@@ -1405,6 +1437,12 @@ class RaceTime : Status {
         }
 
         UI::Text(g_raceTimeColor + _Icon() + Time::Format(g_state.raceTime));
+
+#if TMNEXT
+        if (g_state.viewMode == CurrentEffects::ViewMode::Replay) {
+            _RenderLegacyBar(g_state.raceTime, g_state.ghostLength, S_RaceTimeColor);
+        }
+#endif
     }
 
     void RenderSettings() override {
@@ -1413,6 +1451,10 @@ class RaceTime : Status {
         enabled = S_RaceTime = UI::Checkbox("Race Time", enabled);
 
         _Indent();
+
+#if TMNEXT
+        bar = S_RaceTimeBar = UI::Checkbox("Progress Bar (replay)", bar);
+#endif
 
         S_RaceTimeColor = UI::InputColor3("", S_RaceTimeColor);
         g_raceTimeColor = Text::FormatOpenplanetColor(S_RaceTimeColor);

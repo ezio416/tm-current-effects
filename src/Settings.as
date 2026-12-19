@@ -31,22 +31,25 @@
 [Setting category="Toggles" hidden] bool S_TurboBar       = true;
 [Setting category="Toggles" hidden] bool S_Vehicle        = true;
 #if TMNEXT
-[Setting category="Toggles" hidden] bool S_ActionKey       = false;
-[Setting category="Toggles" hidden] bool S_ActionKeyBar    = true;
-[Setting category="Toggles" hidden] bool S_BrakePenalty    = false;
-[Setting category="Toggles" hidden] bool S_BrakePenaltyBar = true;
-[Setting category="Toggles" hidden] bool S_Cruise          = true;
-[Setting category="Toggles" hidden] bool S_CruiseBar       = true;
-[Setting category="Toggles" hidden] bool S_Fragile         = true;
-[Setting category="Toggles" hidden] bool S_FragileBar      = true;
-[Setting category="Toggles" hidden] bool S_Reactor         = true;
-[Setting category="Toggles" hidden] bool S_ReactorBar      = true;
-[Setting category="Toggles" hidden] bool S_Respawning      = false;
-[Setting category="Toggles" hidden] bool S_RespawningBar   = true;
-[Setting category="Toggles" hidden] bool S_SlowMo          = true;
-[Setting category="Toggles" hidden] bool S_SlowMoBar       = true;
-[Setting category="Toggles" hidden] bool S_Water           = false;
-[Setting category="Toggles" hidden] bool S_WaterBar        = true;
+[Setting category="Toggles" hidden] bool S_ActionKey         = false;
+[Setting category="Toggles" hidden] bool S_ActionKeyBar      = true;
+[Setting category="Toggles" hidden] bool S_BrakePenalty      = false;
+[Setting category="Toggles" hidden] bool S_BrakePenaltyBar   = true;
+[Setting category="Toggles" hidden] bool S_CheckpointTimeBar = true;
+[Setting category="Toggles" hidden] bool S_Cruise            = true;
+[Setting category="Toggles" hidden] bool S_CruiseBar         = true;
+[Setting category="Toggles" hidden] bool S_Fragile           = true;
+[Setting category="Toggles" hidden] bool S_FragileBar        = true;
+[Setting category="Toggles" hidden] bool S_LapTimeBar        = true;
+[Setting category="Toggles" hidden] bool S_RaceTimeBar       = true;
+[Setting category="Toggles" hidden] bool S_Reactor           = true;
+[Setting category="Toggles" hidden] bool S_ReactorBar        = true;
+[Setting category="Toggles" hidden] bool S_Respawning        = false;
+[Setting category="Toggles" hidden] bool S_RespawningBar     = true;
+[Setting category="Toggles" hidden] bool S_SlowMo            = true;
+[Setting category="Toggles" hidden] bool S_SlowMoBar         = true;
+[Setting category="Toggles" hidden] bool S_Water             = false;
+[Setting category="Toggles" hidden] bool S_WaterBar          = true;
 #endif
 #if TMNEXT || MP4
 [Setting category="Toggles" hidden] bool S_Forced    = true;
