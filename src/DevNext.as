@@ -20,6 +20,7 @@ namespace Danger {
     const uint16 O_CAMERA_CONTROL_ACTIVE      = 0x80;
     const uint16 O_GHOST_CLIPS_MGR_CLIP_IDS   = GetMemberOffset("NGameGhostClips_SMgr", "Ghosts") + 0x10;
     const uint16 O_GHOST_CP_BUFFER            = GetMemberOffset("CGameCtnGhost", "NbRespawns") + 0x8;
+    const uint16 O_GHOST_SCRIPT_GHOST         = GetMemberOffset("CGameGhostScript", "Result") - 0x8;
     const uint16 O_MAP_CP_COUNT               = GetMemberOffset("CGameCtnChallenge", "ScriptMetadata") + 0x98;
     const uint16 O_PLAYER_VEHICLE             = GetMemberOffset("CSmPlayer", "Score") + 0xc0;
     const uint16 O_PROFILE_GHOST_VIS          = GetMemberOffset("CGameUserProfile", "Editor_ShowHelp") - 0x94;
@@ -128,6 +129,19 @@ namespace Danger {
         }
 
         return Dev::GetOffsetUint32(Vehicle, O_VEHICLE_FRAGILE) == 1;
+    }
+
+    CGameCtnGhost@ GetGhost(CGameGhostScript@ Script) {
+        if (!Safety::ShouldRun()) {
+            return null;
+        }
+
+        auto nod = Dev::GetOffsetNod(Script, O_GHOST_SCRIPT_GHOST);
+        if (nod is null) {
+            return null;
+        }
+
+        return cast<CGameCtnGhost>(nod);
     }
 
     bool GetGhostVisibility(CGameUserProfile@ Profile) {
@@ -301,8 +315,6 @@ namespace Danger {
     CGameCtnGhost@ GetViewingGhost(ISceneVis@ Scene, CGamePlaygroundScript@ Script) {
         if (false
             or !Safety::ShouldRun()
-            or Scene is null
-            or Script is null
             or Script.UIManager is null
             or Script.UIManager.UIAll is null
             or Dev::GetOffsetUint32(Script.UIManager.UIAll, O_UI_CONFIG_SPEC_FLAG) != 6

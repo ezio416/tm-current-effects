@@ -179,6 +179,23 @@ string ColorOpponents() {
 
 #endif
 
+uint[] GetWaypointTimes(CTmRaceResultNod@ Result) {
+    if (false
+        or Result is null
+        or Result.Checkpoints.Length == 0
+    ) {
+        return {};
+    }
+
+    uint[] ret;
+
+    for (uint i = 0; i < Result.Checkpoints.Length; i++) {
+        ret.InsertLast(Result.Checkpoints[i]);
+    }
+
+    return ret;
+}
+
 void SetSecondarySettings() {
     g_clock1FormatValid = VerifyTimeFormat(S_Clock1Format);
     g_clock2FormatValid = VerifyTimeFormat(S_Clock2Format);

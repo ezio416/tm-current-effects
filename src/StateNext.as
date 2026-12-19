@@ -338,14 +338,27 @@ class StateNext : State {
                         CGameGhostScript@ Ghost = DFM.Ghosts[DFM.Ghosts.Length - 1];  // seems reliable with one ghost
                         if (Ghost !is null) {
                             name = Ghost.Nickname;
-                            // TODO Ghost.Result.Checkpoints
+                            wpTimes = GetWaypointTimes(Ghost.Result);
                         }
                     }
                 } else {
                     CGameCtnGhost@ Ghost = Danger::GetViewingGhost(App.GameScene, App.PlaygroundScript);
                     if (Ghost !is null) {
                         name = Ghost.GhostNickname;
-                        // TODO find in DFM.Ghosts for cps
+
+                        CGameDataFileManagerScript@ DFM = App.PlaygroundScript.DataFileMgr;
+                        if (DFM !is null) {
+                            for (uint i = 0; i < DFM.Ghosts.Length; i++) {
+                                if (i > 100) {  // just in case, for lag
+                                    break;
+                                }
+
+                                if (Ghost is Danger::GetGhost(DFM.Ghosts[i])) {
+                                    wpTimes = GetWaypointTimes(DFM.Ghosts[i].Result);
+                                    break;
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -353,13 +366,15 @@ class StateNext : State {
 
         if (false
             or name.Length == 0
-            or viewMode == CurrentEffects::ViewMode::Replay
             or viewMode == CurrentEffects::ViewMode::Spectate
         ) {
             return;
         }
 
-        wpTimes = Danger::GetWaypointTimes(Playground.Arena, name);
+        if (viewMode != CurrentEffects::ViewMode::Replay) {
+            wpTimes = Danger::GetWaypointTimes(Playground.Arena, name);
+        }
+
         if (wpTimes.Length == 0) {
             cpTime = raceTime;
             lapTime = raceTime;
