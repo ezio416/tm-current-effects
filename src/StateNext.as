@@ -280,7 +280,7 @@ class StateNext : State {
                 _UpdateWithVis(VehicleState::GetVis(App.GameScene, Player));
 
                 if (viewMode == CurrentEffects::ViewMode::Server) {
-                    _UpdateWithVehicle(Danger::GetVehicleSecondary(vehicleType));
+                    _UpdateWithVehicle(Danger::GetVehicle(vehicleType));
                 }
             }
 

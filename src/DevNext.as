@@ -9,14 +9,14 @@
 namespace Danger {
     // indices
     const uint I_SCENE_GHOST_CLIPS_MGR = 37;
-    const uint I_SCENE_ARENAVISMGR     = 56;
+    const uint I_SCENE_ARENA_VIS_MGR   = 56;
 
     // offsets
     const uint16 O_APP_CAMERA_CONTROL         = GetMemberOffset("CTrackMania", "GameScene") + 0x10;
-    const uint16 O_APP_VEHICLEMGR             = GetMemberOffset("CTrackMania", "GameScene") + 0x8;
+    const uint16 O_APP_VEHICLE_MGR            = GetMemberOffset("CTrackMania", "GameScene") + 0x8;
     const uint16 O_ARENA_CURRENT_REPLAY       = GetMemberOffset("CSmArena", "Rules") + 0xb8;
-    const uint16 O_ARENARULES_LAP_COUNT       = GetMemberOffset("CSmArenaRules", "RulesMode") - 0x30;
-    const uint16 O_ARENAVISMGR_WP_COUNT       = 0x1318;
+    const uint16 O_ARENA_RULES_LAP_COUNT      = GetMemberOffset("CSmArenaRules", "RulesMode") - 0x30;
+    const uint16 O_ARENA_VIS_MGR_WP_COUNT     = 0x1318;
     const uint16 O_CAMERA_CONTROL_ACTIVE      = 0x80;
     const uint16 O_GHOST_CLIPS_MGR_CLIP_IDS   = GetMemberOffset("NGameGhostClips_SMgr", "Ghosts") + 0x10;
     const uint16 O_GHOST_CP_BUFFER            = GetMemberOffset("CGameCtnGhost", "NbRespawns") + 0x8;
@@ -36,6 +36,7 @@ namespace Danger {
     const uint16 O_VEHICLE_BRAKE_PEDAL        = 0x9c;
     const uint16 O_VEHICLE_FRAGILE            = 0x1370;
     const uint16 O_VEHICLE_LAUNCH_RESPAWNING  = 0x13a4;
+    const uint16 O_VEHICLE_MGR_VEHICLES       = 0x910;
     const uint16 O_VEHICLE_REACTOR_DURATION   = 0x13cc;
     const uint16 O_VEHICLE_REACTOR_START_TICK = 0x13c0;
     const uint16 O_VEHICLE_RESPAWN_END_TICK   = 0x12ec;
@@ -43,14 +44,13 @@ namespace Danger {
     const uint16 O_VEHICLE_STAND_RESPAWNING   = 0x1710;
     const uint16 O_VEHICLE_STEER_LIMIT        = 0x1748;
     const uint16 O_VEHICLE_TUNINGS            = 0x88;
-    const uint16 O_VEHICLEMGR_VEHICLES        = 0x910;
     const uint16 O_VEHICLES_DESERT            = 0 * 0x10 + 0x8;
     const uint16 O_VEHICLES_RALLY             = 3 * 0x10 + 0x8;
     const uint16 O_VEHICLES_SNOW              = 1 * 0x10 + 0x8;
     const uint16 O_VEHICLES_STADIUM           = 2 * 0x10 + 0x8;
     const uint16 O_VIS_ENTITY_ID              = 0x0;
-    const uint16 O_VISSTATE_HANDICAPS         = GetMemberOffset("CSceneVehicleVisState", "RaceStartTime") + 0x4;
-    const uint16 O_VISSTATE_ITEM_MODEL_INDEX  = 0x8;
+    const uint16 O_VIS_STATE_HANDICAPS        = GetMemberOffset("CSceneVehicleVisState", "RaceStartTime") + 0x4;
+    const uint16 O_VIS_STATE_ITEM_MODEL_INDEX = 0x8;
     const uint16 O_WRAPPER_OPPONENT_VIS       = GetMemberOffset("CGameUserProfileWrapper", "ProfileOld") + 0x38;
 
     bool GetBrakePedal(CMwNod@ Vehicle) {
@@ -143,7 +143,7 @@ namespace Danger {
             return 0;
         }
 
-        return uint8(Dev::GetOffsetUint16(Vis, O_VISSTATE_HANDICAPS) >> 0x8);
+        return uint8(Dev::GetOffsetUint16(Vis, O_VIS_STATE_HANDICAPS) >> 0x8);
     }
 
     uint8 GetItemModelIndex(CSceneVehicleVisState@ Vis) {
@@ -151,7 +151,7 @@ namespace Danger {
             return 0;
         }
 
-        return Dev::GetOffsetUint8(Vis, O_VISSTATE_ITEM_MODEL_INDEX);
+        return Dev::GetOffsetUint8(Vis, O_VIS_STATE_ITEM_MODEL_INDEX);
     }
 
     uint GetLapCount(CSmArenaRules@ Rules) {
@@ -159,7 +159,7 @@ namespace Danger {
             return 0;
         }
 
-        return Dev::GetOffsetUint32(Rules, O_ARENARULES_LAP_COUNT);
+        return Dev::GetOffsetUint32(Rules, O_ARENA_RULES_LAP_COUNT);
     }
 
     bool GetLaunchRespawning(CMwNod@ Vehicle) {
@@ -269,17 +269,17 @@ namespace Danger {
         return Dev::GetOffsetNod(Player, O_PLAYER_VEHICLE + index * 0x10);
     }
 
-    CMwNod@ GetVehicleSecondary(const CurrentEffects::VehicleType type) {  // prefer not to use this one
+    CMwNod@ GetVehicle(const CurrentEffects::VehicleType type) {
         if (!Safety::ShouldRun()) {
             return null;
         }
 
-        auto Mgr = Dev::GetOffsetNod(GetApp(), O_APP_VEHICLEMGR);
+        auto Mgr = Dev::GetOffsetNod(GetApp(), O_APP_VEHICLE_MGR);
         if (Mgr is null) {
             return null;
         }
 
-        auto Vehicles = Dev::GetOffsetNod(Mgr, O_VEHICLEMGR_VEHICLES);
+        auto Vehicles = Dev::GetOffsetNod(Mgr, O_VEHICLE_MGR_VEHICLES);
         if (Vehicles is null) {
             return null;
         }
@@ -379,16 +379,16 @@ namespace Danger {
         }
 
         const uint mgrCount = Dev::GetOffsetUint32(Scene, O_SCENE_MANAGER_COUNT);
-        if (I_SCENE_ARENAVISMGR >= mgrCount) {
+        if (I_SCENE_ARENA_VIS_MGR >= mgrCount) {
             return 0;
         }
 
-        auto Mgr = Dev::GetOffsetNod(Scene, O_SCENE_MANAGERS + 0x8 * I_SCENE_ARENAVISMGR);
+        auto Mgr = Dev::GetOffsetNod(Scene, O_SCENE_MANAGERS + 0x8 * I_SCENE_ARENA_VIS_MGR);
         if (Mgr is null) {
             return 0;
         }
 
-        return Dev::GetOffsetUint32(Mgr, O_ARENAVISMGR_WP_COUNT);
+        return Dev::GetOffsetUint32(Mgr, O_ARENA_VIS_MGR_WP_COUNT);
     }
 
     uint[] GetWaypointTimes(CSmArena@ Arena, const string&in name) {
