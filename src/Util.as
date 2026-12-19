@@ -92,10 +92,6 @@ string ColorTurbo() {
 
 #if TMNEXT
 
-string ColorAccelPenalty() {
-    return g_state.brakeMalus > 0.0f ? g_accelPenaltyBrakeColor : g_offColor;
-}
-
 string ColorActionKey() {
     switch (g_state.actionKey) {
         case 1:  return g_AK1Color;
@@ -104,6 +100,10 @@ string ColorActionKey() {
         case 4:  return g_AK4Color;
         default: return g_offColor;
     }
+}
+
+string ColorBrakePenalty() {
+    return g_state.brakeMalus > 0.0f ? g_brakePenaltyColor : g_offColor;
 }
 
 string ColorCruise() {
@@ -229,6 +229,7 @@ void SetSecondarySettings() {
     g_AK2Color           = Text::FormatOpenplanetColor(S_AK2Color);
     g_AK3Color           = Text::FormatOpenplanetColor(S_AK3Color);
     g_AK4Color           = Text::FormatOpenplanetColor(S_AK4Color);
+    g_brakePenaltyColor  = Text::FormatOpenplanetColor(S_BrakePenaltyColor);
     g_cruiseColor        = Text::FormatOpenplanetColor(S_CruiseColor);
     g_fragileColor       = Text::FormatOpenplanetColor(S_FragileColor);
     g_launchRespawnColor = Text::FormatOpenplanetColor(S_LaunchRespawnColor);

@@ -19,6 +19,7 @@ Not all statuses (the things we track) are available everywhere. Refer to the ch
 |:-:                 |:-: |:-:   |:-:   |:-:     |:-:     |:-:       |:-:         |:-:       |:-:         |:-:
 |action key          |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |brake pedal         |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
+|brake penalty       |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |camera              |✅|❌|✅|✅|⚠️|⚠️|✅|✅|✅|❌
 |checkpoint number   |✅|⚠️|✅|✅|✅|✅|✅|✅|✅|❌
 |checkpoint times    |✅|⚠️|✅|❌|✅|✅|✅|✅|✅|❌
@@ -75,7 +76,6 @@ Not all statuses (the things we track) are available everywhere. Refer to the ch
 |spawning            |✅|✅|✅|✅|✅|✅|✅|✅|✅|❌
 |stand respawning    |✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |start tick          |✅|❌|✅|✅|✅|✅|✅|✅|✅|❌
-|tarmac brake penalty|✅|❌|✅|❌|❌|❌|❌|❌|❌|❌
 |ticks               |✅|✅|✅|✅|✅|✅|✅|✅|✅|✅
 |titlepack           |✅|✅|✅|✅|✅|✅|✅|✅|✅|✅
 |turbo               |✅|✅|✅|❌|✅|✅|❌|✅|✅|❌

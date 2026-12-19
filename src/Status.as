@@ -3,8 +3,8 @@ const string TIME_FORMAT_REFERENCE_LINK = "https://cplusplus.com/reference/ctime
 #if TMNEXT
 
 Status@[] g_statuses = {
-    AccelPenalty(),
     ActionKey(),
+    BrakePenalty(),
     Checkpoints(),
     CheckpointTime(),
     Clock(1),
@@ -166,53 +166,6 @@ abstract class Handicap : Status {
 
 #if TMNEXT
 
-class AccelPenalty : Status {
-    bool get_active() const override {
-        return g_state.brakeMalus > 0.0f;
-    }
-
-    AccelPenalty() {
-        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server;
-    }
-
-    string _Icon() const override {
-        return S_Icons ? Icons::Times + " " : "";
-    }
-
-    void RenderLegacy() const override {
-        if (S_HideInactive and !active) {
-            return;
-        }
-
-        UI::Text(ColorAccelPenalty() + _Icon() + "Accel Penalty");
-        _RenderLegacyBar(g_state.brakeMalus, 1.0f, S_AccelPenaltyBrakeColor);
-    }
-
-    void RenderSettings() override {
-        UI::PushID(this);
-
-        enabled = S_AccelPenalty = UI::Checkbox("Accel Penalty", enabled);
-
-        _Indent();
-
-        bar = S_AccelPenaltyBar = UI::Checkbox("Timer", bar);
-
-        S_AccelPenaltyBrakeColor = UI::InputColor3("tarmac braking",S_AccelPenaltyBrakeColor);
-        g_accelPenaltyBrakeColor = Text::FormatOpenplanetColor(S_AccelPenaltyBrakeColor);
-        UI::BeginDisabled();
-        UI::InputColor3("crash (currently unsupported)", vec3(1.0f, 0.0f, 0.0f));
-        UI::EndDisabled();
-
-        _Dedent();
-
-        UI::PopID();
-    }
-
-    void Set() override {
-        enabled = S_AccelPenalty;
-    }
-}
-
 class ActionKey : Status {
     bool get_active() const override {
         return 0 < g_state.actionKey and g_state.actionKey < 5;
@@ -273,6 +226,50 @@ class ActionKey : Status {
     void Set() override {
         bar     = S_ActionKeyBar;
         enabled = S_ActionKey;
+    }
+}
+
+class BrakePenalty : Status {
+    bool get_active() const override {
+        return g_state.brakeMalus > 0.0f;
+    }
+
+    BrakePenalty() {
+        modes = CurrentEffects::ViewMode::Solo | CurrentEffects::ViewMode::Server;
+    }
+
+    string _Icon() const override {
+        return S_Icons ? Icons::Times + " " : "";
+    }
+
+    void RenderLegacy() const override {
+        if (S_HideInactive and !active) {
+            return;
+        }
+
+        UI::Text(ColorBrakePenalty() + _Icon() + "Brake Penalty");
+        _RenderLegacyBar(g_state.brakeMalus, 1.0f, S_BrakePenaltyColor);
+    }
+
+    void RenderSettings() override {
+        UI::PushID(this);
+
+        enabled = S_BrakePenalty = UI::Checkbox("Brake Penalty", enabled);
+
+        _Indent();
+
+        bar = S_BrakePenaltyBar = UI::Checkbox("Timer", bar);
+
+        S_BrakePenaltyColor = UI::InputColor3("", S_BrakePenaltyColor);
+        g_brakePenaltyColor = Text::FormatOpenplanetColor(S_BrakePenaltyColor);
+
+        _Dedent();
+
+        UI::PopID();
+    }
+
+    void Set() override {
+        enabled = S_BrakePenalty;
     }
 }
 

@@ -31,10 +31,10 @@
 [Setting category="Toggles" hidden] bool S_TurboBar       = true;
 [Setting category="Toggles" hidden] bool S_Vehicle        = true;
 #if TMNEXT
-[Setting category="Toggles" hidden] bool S_AccelPenalty    = false;
-[Setting category="Toggles" hidden] bool S_AccelPenaltyBar = true;
 [Setting category="Toggles" hidden] bool S_ActionKey       = false;
 [Setting category="Toggles" hidden] bool S_ActionKeyBar    = true;
+[Setting category="Toggles" hidden] bool S_BrakePenalty    = false;
+[Setting category="Toggles" hidden] bool S_BrakePenaltyBar = true;
 [Setting category="Toggles" hidden] bool S_Cruise          = true;
 [Setting category="Toggles" hidden] bool S_CruiseBar       = true;
 [Setting category="Toggles" hidden] bool S_Fragile         = true;
@@ -129,10 +129,6 @@ string g_sequenceColor;
 #if TMNEXT
 
 [Setting category="Colors" hidden]
-vec3 S_AccelPenaltyBrakeColor = vec3(1.0f, 0.5f, 0.0f);
-string g_accelPenaltyBrakeColor;
-
-[Setting category="Colors" hidden]
 vec3 S_AK1Color = vec3(1.0f, 0.0f, 0.0f);
 string g_AK1Color;
 
@@ -147,6 +143,10 @@ string g_AK3Color;
 [Setting category="Colors" hidden]
 vec3 S_AK4Color = vec3(0.0f, 1.0f, 1.0f);
 string g_AK4Color;
+
+[Setting category="Colors" hidden]
+vec3 S_BrakePenaltyColor = vec3(1.0f, 0.5f, 0.0f);
+string g_brakePenaltyColor;
 
 [Setting category="Colors" hidden]
 vec3 S_CruiseColor = vec3(0.226f, 0.564f, 1.0f);
